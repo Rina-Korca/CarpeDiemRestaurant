@@ -5,7 +5,7 @@ import { openCookiePreferences } from "@/components/cookie-consent"
 const navLinks = [
   { href: "#home", label: "Home" },
   { href: "#menu", label: "Speisekarte" },
-  { href: "#monatskarte", label: "Monatskarte" },
+  { href: "#weihnachtsmenu", label: "Weihnachtsmenü" },
   { href: "#gallery", label: "Galerie" },
   { href: "#reservation", label: "Kontakt" },
 ]

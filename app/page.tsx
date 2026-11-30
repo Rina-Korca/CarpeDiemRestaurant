@@ -4,7 +4,9 @@ import { Navigation } from "@/components/navigation";
 import { Hero } from "@/components/hero";
 import { OurStory } from "@/components/our-story";
 import { MenuSection } from "@/components/menu-section";
-import { MonatskartSection } from "@/components/monatskarte-section";
+// Tageskarte vorübergehend ausgeblendet (Weihnachtszeit)
+// import { MonatskartSection } from "@/components/monatskarte-section";
+import { WeihnachtsmenuSection } from "@/components/weihnachtsmenu-section";
 import { TestimonialsSection } from "@/components/testimonials-section";
 import { GallerySection } from "@/components/gallery-section";
 import { ReservationSection } from "@/components/reservation-section";
@@ -66,7 +68,8 @@ export default function HomePage() {
       <NewYearMenu />
       <OurStory />
       <MenuSection />
-      <MonatskartSection />
+      {/* <MonatskartSection /> */}
+      <WeihnachtsmenuSection />
       <TestimonialsSection />
       <GallerySection />
       <ReservationSection />
