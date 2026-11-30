@@ -19,3 +19,4 @@ node_modules
 .amplify/
 amplify/.ampx/
 amplify_outputs.json
+tsconfig.tsbuildinfo
