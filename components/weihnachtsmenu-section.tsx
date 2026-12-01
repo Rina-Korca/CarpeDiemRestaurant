@@ -1,5 +1,7 @@
 "use client"
 
+// Weihnachtsmenü 2026 – ersetzt vorübergehend die Tageskarte auf der Startseite
+
 import Image from "next/image"
 
 export function WeihnachtsmenuSection() {
