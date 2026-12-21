@@ -12,7 +12,15 @@ import {
   Users,
 } from "lucide-react"
 import { getAmplifyErrorMessage, getDataClient } from "@/lib/amplify"
-import { CLOSURE_MESSAGE, isClosedReservationDate } from "@/lib/reservation-dates"
+import { CLOSURE_MESSAGE, getClosedDateMessage, isClosedReservationDate, isFullyBookedDate } from "@/lib/reservation-dates"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
 import { cn } from "@/lib/utils"
 
 const openingHours = [
@@ -164,6 +172,7 @@ export function ReservationSection() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState("")
   const [submitWarning, setSubmitWarning] = useState("")
+  const [blockedDate, setBlockedDate] = useState("")
   const [formData, setFormData] = useState(createInitialFormData)
   const sectionRef = useRef<HTMLElement>(null)
 
@@ -190,7 +199,7 @@ export function ReservationSection() {
     >,
   ) => {
     if (event.target.name === "date" && isClosedReservationDate(event.target.value)) {
-      setSubmitError(CLOSURE_MESSAGE)
+      setBlockedDate(event.target.value)
       setFormData((current) => ({ ...current, date: "" }))
       return
     }
@@ -209,7 +218,7 @@ export function ReservationSection() {
 
     try {
       if (isClosedReservationDate(formData.date.trim())) {
-        throw new Error(CLOSURE_MESSAGE)
+        throw new Error(getClosedDateMessage(formData.date.trim()))
       }
       const client = await getDataClient()
       const normalizedFormData = {
@@ -351,6 +360,27 @@ export function ReservationSection() {
           </p>
         </div>
 
+        <Dialog open={blockedDate !== ""} onOpenChange={(open) => !open && setBlockedDate("")}>
+          <DialogContent className="bg-cream border-wine/20">
+            <DialogHeader>
+              <DialogTitle className="font-serif text-2xl text-wine">
+                {isFullyBookedDate(blockedDate) ? "Leider ausgebucht" : "Geschlossen"}
+              </DialogTitle>
+              <DialogDescription className="text-foreground leading-relaxed">
+                {getClosedDateMessage(blockedDate)}
+              </DialogDescription>
+            </DialogHeader>
+            <DialogFooter>
+              <button
+                type="button"
+                onClick={() => setBlockedDate("")}
+                className="bg-wine text-cream px-6 py-3 rounded-lg font-sans uppercase tracking-wider text-sm hover:bg-wine-dark transition-colors"
+              >
+                Anderes Datum wählen
+              </button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
         <p id="closure-notice" className="max-w-6xl mx-auto mb-8 rounded-lg border border-terracotta/40 bg-parchment p-4 text-wine">
           {CLOSURE_MESSAGE}
         </p>

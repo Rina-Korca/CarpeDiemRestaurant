@@ -33,10 +33,10 @@ export function WeihnachtsmenuSection() {
         {/* Menu Image */}
         <div className="max-w-2xl mx-auto shadow-2xl rounded-sm overflow-hidden border border-wine/10">
           <Image
-            src="/photos/weihnachtsmenue-2026.jpg"
+            src="/photos/weihnachtsmenue-2026.webp"
             alt="Weihnachtsmenü – Vorspeisen, Gänsekeule, Gänsebrust, Wildschwein, Fisch und Desserts – Carpe Diem"
-            width={1024}
-            height={1536}
+            width={1025}
+            height={1534}
             className="w-full h-auto"
             priority
           />
